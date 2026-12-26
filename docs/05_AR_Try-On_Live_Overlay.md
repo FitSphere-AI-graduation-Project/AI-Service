@@ -185,19 +185,19 @@ Techniques: WASM SIMD where supported, `requestVideoFrameCallback`, canvas at `d
 
 ## 10. Files
 
-**Already in the repo:** `keypoints.ts`, `one_euro_filter.ts`, `mesh.ts` (+ unit tests).
-
-**Still to write (P1):**
+**Already in the repo (P1 written + unit-tested):**
 
 | File | Responsibility |
 |---|---|
 | `frontend/src/pose/pose_estimator.ts` | load `pose_landmarker_lite.task` (served from `public/`), run on `VideoFrame` |
-| `frontend/src/render/warp.ts` | WebGL homography warp + 2D fallback |
-| `frontend/src/render/compositor.ts` | z-order + alpha + wrist overlay |
-| `frontend/src/overlay/TryOnOverlay.tsx` | video + canvas stack, lifecycle |
+| `frontend/src/render/warp.ts` | WebGL homography shader + 2D fallback; `GarmentWarper` for the per-frame path |
+| `frontend/src/render/compositor.ts` | z-order + alpha + wrist overlay + mirror |
+| `frontend/src/overlay/TryOnOverlay.tsx` | video + canvas stack, lifecycle, failure UX |
 | `frontend/src/overlay/TryOnControls.tsx` | size / colour / mirror / capture |
-| `frontend/src/overlay/useTryOn.ts` | hook wiring estimator → render loop |
-| `frontend/public/models/pose_landmarker_lite.task` | BlazePose lite model (~10 MB, served locally — no CDN at runtime) |
+| `frontend/src/overlay/useTryOn.ts` | hook wiring estimator → render loop (`fps`, `firstFrameMs`) |
+| `frontend/public/models/*` | wasm + `.task` model — fetched by `scripts/fetch_models.sh`, never committed |
+
+**Still open (P1):** the on-device acceptance run (T1.18) — 2 laptops, 5 people × 3 garments.
 
 > The `.task` model is **not committed** (binary, license file governs redistribution of the derivative assets carefully — MediaPipe Apache-2.0 model cards are permissive, but the file is 10 MB and `.gitignore` keeps `public/models/*.task` out; a `scripts/fetch_models.sh` downloads it from the pinned URL).
 
@@ -208,7 +208,7 @@ Techniques: WASM SIMD where supported, `requestVideoFrameCallback`, canvas at `d
 | Phase | Item | Status |
 |---|---|---|
 | 0 | keypoint map + anchors, One-Euro filter, homography quad (`keypoints.ts`, `one_euro_filter.ts`, `mesh.ts`) | ✅ code + tests in repo |
-| 1 (now) | `pose_estimator.ts`, `warp.ts`, `compositor.ts`, `TryOnOverlay.tsx`, `useTryOn.ts`, controls | ⬜ P1 |
+| 1 (now) | `pose_estimator.ts`, `warp.ts`, `compositor.ts`, `TryOnOverlay.tsx`, `useTryOn.ts`, controls | ✅ written, needs device run |
 | 2 | sitting mode via knee anchors, wrist z-order | ⬜ P4 |
 | 3 | selfie-segmentation (MediaPipe Selfie Segmentation, WASM) for real arm occlusions | ⬜ P4 |
 | 4 | sleeve deformation based on elbow landmarks | ⬜ P4+ |

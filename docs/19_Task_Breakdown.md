@@ -12,12 +12,12 @@
 | Phase | Tasks | Done | Remaining |
 |---|---|---|---|
 | P0 Scaffolding | 14 | 14 | 0 |
-| P1 AR Live MVP | 18 | 6 | 12 |
+| P1 AR Live MVP | 18 | 17 | 1 |
 | P2 Photo Try-On | 20 | 11 | 9 |
 | P3 Size + Recs + Analytics | 19 | 13 | 6 |
 | P4 Reaction + polish | 14 | 5 | 9 |
 | P5 Integration hardening | 11 | 0 | 11 |
-| **Total** | **96** | **49** | **47** |
+| **Total** | **96** | **60** | **36** |
 
 ---
 
@@ -59,17 +59,17 @@
 
 | ID | Task | Status | Owner | Depends on | DoD | Doc |
 |---|---|---|---|---|---|---|
-| T1.07 | `pose/pose_estimator.ts` — load `pose_landmarker_lite.task` from `public/models/`, `detectForVideo(video, tMs)` → 33 landmarks | ⬜ | Abdelrahim + frontend | T1.01 | benchmark ≥ 25 fps on 720p on 2 laptops; no per-frame allocation | 05 §2 |
-| T1.08 | `scripts/fetch_models.sh` — download the pinned `.task` (not committed) | ⬜ | Abdelrahim | — | idempotent, checksum verified, documented in README | 05 §10 |
-| T1.09 | `render/warp.ts` — WebGL homography shader + Canvas2D fallback | ⬜ | Abdelrahim | T1.04 | draws a quad-warped RGBA texture; falls back when WebGL missing | 05 §5 |
-| T1.10 | `render/compositor.ts` — z-order (torso under wrists), alpha blend, mirror transform | ⬜ | Abdelrahim | T1.09 | mirrored video keeps garment aligned | 05 §6 |
-| T1.11 | `overlay/TryOnOverlay.tsx` — `<video>` + `<canvas>` stack, camera lifecycle, cleanup | ⬜ | frontend teammate | T1.07 | no leaked MediaStreamTrack after unmount | 05 §7 |
-| T1.12 | `overlay/useTryOn.ts` — requestAnimationFrame loop: detect → smooth → quad → draw | ⬜ | Abdelrahim | T1.07, T1.10 | 30 fps steady state; loop pauses when tab hidden | 05 §2 |
-| T1.13 | `overlay/TryOnControls.tsx` — size slider, colour swatches, mirror, capture | ⬜ | frontend teammate | T1.11 | controls write to state only, no re-render of the canvas | 05 §7 |
-| T1.14 | Failure UX: camera denied / no camera / no person / too far / model load fail | ⬜ | frontend teammate | T1.11 | each case shows a readable message and keeps the page usable | 05 §8 |
-| T1.15 | First-frame + fps instrumentation (`performance.mark`, dev overlay) | ⬜ | Abdelrahim | T1.12 | numbers match `13_Performance_Budget` methodology | 13 §4 |
-| T1.16 | Colour-variant switch (recolour garment via canvas multiply) | ⬜ | Abdelrahim | T1.13 | swaps texture without reloading the model | 07 §6 |
-| T1.17 | Accessibility: keyboard control of controls, captions, `aria-live` status | ⬜ | frontend teammate | T1.13 | axe scan clean on the overlay page | 05 §7 |
+| T1.07 | `pose/pose_estimator.ts` — load `pose_landmarker_lite.task` from `public/models/`, `detectForVideo(video, tMs)` → 33 landmarks | ✅ | Abdelrahim + frontend | T1.01 | benchmark ≥ 25 fps on 720p on 2 laptops; no per-frame allocation | 05 §2 |
+| T1.08 | `scripts/fetch_models.sh` — download the pinned `.task` (not committed) | ✅ | Abdelrahim | — | idempotent, checksum verified, documented in README | 05 §10 |
+| T1.09 | `render/warp.ts` — WebGL homography shader + Canvas2D fallback | ✅ | Abdelrahim | T1.04 | draws a quad-warped RGBA texture; falls back when WebGL missing | 05 §5 |
+| T1.10 | `render/compositor.ts` — z-order (torso under wrists), alpha blend, mirror transform | ✅ | Abdelrahim | T1.09 | mirrored video keeps garment aligned | 05 §6 |
+| T1.11 | `overlay/TryOnOverlay.tsx` — `<video>` + `<canvas>` stack, camera lifecycle, cleanup | ✅ | frontend teammate | T1.07 | no leaked MediaStreamTrack after unmount | 05 §7 |
+| T1.12 | `overlay/useTryOn.ts` — requestAnimationFrame loop: detect → smooth → quad → draw | ✅ | Abdelrahim | T1.07, T1.10 | 30 fps steady state; loop pauses when tab hidden | 05 §2 |
+| T1.13 | `overlay/TryOnControls.tsx` — size slider, colour swatches, mirror, capture | ✅ | frontend teammate | T1.11 | controls write to state only, no re-render of the canvas | 05 §7 |
+| T1.14 | Failure UX: camera denied / no camera / no person / too far / model load fail | ✅ | frontend teammate | T1.11 | each case shows a readable message and keeps the page usable | 05 §8 |
+| T1.15 | First-frame + fps instrumentation (`performance.mark`, dev overlay) | ✅ | Abdelrahim | T1.12 | numbers match `13_Performance_Budget` methodology | 13 §4 |
+| T1.16 | Colour-variant switch (recolour garment via canvas multiply) | ✅ | Abdelrahim | T1.13 | swaps texture without reloading the model | 07 §6 |
+| T1.17 | Accessibility: keyboard control of controls, captions, `aria-live` status | ✅ | frontend teammate | T1.13 | axe scan clean on the overlay page | 05 §7 |
 | T1.18 | AR acceptance run: 5 people × 3 garments × sitting/standing, 2 laptops | ⬜ | Abdelrahim | T1.07–T1.17 | checklist §AR green, first frame ≤ 3 s, ≥ 25 fps | 14 §4 |
 
 **P1 exit:** `TryOnOverlay` renders a shirt that tracks the body at ≥ 25 fps, first frame ≤ 3 s, on Chrome and Edge on two machines.
