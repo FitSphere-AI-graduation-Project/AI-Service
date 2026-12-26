@@ -36,11 +36,15 @@ export interface Anchors {
   rightHip?: Landmark;
   leftKnee?: Landmark;
   rightKnee?: Landmark;
+  /** True when both hips and knees are out of frame (close-up webcam). */
+  torsoEstimate?: boolean;
   shoulderWidth: number;
 }
 
 export const MIN_VISIBILITY = 0.6;
 export const TOO_FAR_WIDTH = 0.15; // shoulder span relative to frame width
+/** Estimated shoulder→hip height as a multiple of shoulder width (close-up mode). */
+export const TORSO_RATIO = 1.15;
 
 /**
  * Pick the anchor landmarks from the 33 points and decide whether the body
@@ -67,12 +71,11 @@ export function extractAnchors(lm: Landmark[]): Anchors {
     return { status: "too_far", shoulderWidth };
   }
 
-  // hips visible -> standing; otherwise knees (sitting mode)
+  // Ground truth first: hips (standing) or knees (sitting). When both are out
+  // of frame (close-up webcam) we tell mesh.ts to estimate the torso from the
+  // shoulders via `torsoEstimate`.
   const hipsVisible = vis(lh) >= MIN_VISIBILITY && vis(rh) >= MIN_VISIBILITY;
   const kneesVisible = vis(lk) >= MIN_VISIBILITY && vis(rk) >= MIN_VISIBILITY;
-  if (!hipsVisible && !kneesVisible) {
-    return { status: "low_visibility", shoulderWidth };
-  }
 
   return {
     status: "ok",
@@ -80,8 +83,9 @@ export function extractAnchors(lm: Landmark[]): Anchors {
     rightShoulder: rs,
     leftHip: hipsVisible ? lh : undefined,
     rightHip: hipsVisible ? rh : undefined,
-    leftKnee: hipsVisible ? undefined : lk,
-    rightKnee: hipsVisible ? undefined : rk,
+    leftKnee: hipsVisible || !kneesVisible ? undefined : lk,
+    rightKnee: hipsVisible || !kneesVisible ? undefined : rk,
+    torsoEstimate: !hipsVisible && !kneesVisible,
     shoulderWidth,
   };
 }

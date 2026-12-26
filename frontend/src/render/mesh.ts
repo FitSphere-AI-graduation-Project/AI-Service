@@ -5,6 +5,9 @@
  */
 import type { Anchors } from "../pose/keypoints";
 
+/** Estimated shoulder→hip height as a multiple of shoulder width (close-up mode). */
+export const TORSO_RATIO = 1.15;
+
 export interface Point {
   x: number;
   y: number;
@@ -58,7 +61,11 @@ export function buildQuad(anchors: Anchors, opts: MeshOptions = {}): GarmentQuad
     bl = { x: kl.x, y: hipY };
     br = { x: kr.x, y: hipY };
   } else {
-    return null;
+    // Close-up framing (hips + knees out of frame): estimate the torso from
+    // the shoulder span so the garment still has a believable height.
+    const midY = ((ls.y + rs.y) / 2) + anchors.shoulderWidth * TORSO_RATIO;
+    bl = { x: ls.x, y: midY };
+    br = { x: rs.x, y: midY };
   }
 
   return { topLeft, topRight, bottomLeft: bl, bottomRight: br };

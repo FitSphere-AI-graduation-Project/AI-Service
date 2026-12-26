@@ -48,3 +48,19 @@ describe("garment mesh", () => {
     expect(br.y).toBeCloseTo(q.bottomRight.y * 1000, 3);
   });
 });
+
+describe("close-up framing (hips + knees out of frame)", () => {
+  it("estimates a torso from the shoulders instead of returning null", () => {
+    const closeUp: Anchors = {
+      status: "ok",
+      leftShoulder: { x: 0.3, y: 0.4, z: -0.05, visibility: 0.95 },
+      rightShoulder: { x: 0.7, y: 0.4, z: -0.05, visibility: 0.95 },
+      torsoEstimate: true,
+      shoulderWidth: 0.4,
+    };
+    const q = buildQuad(closeUp)!;
+    expect(q).not.toBeNull();
+    expect(q.bottomLeft.y).toBeGreaterThan(q.topLeft.y + 0.4);
+    expect(q.bottomLeft.y).toBeLessThan(1.2);
+  });
+});
