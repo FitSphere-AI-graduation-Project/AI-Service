@@ -65,17 +65,29 @@ export class PoseEstimator {
       throw new Error("pose_estimator: WebAssembly is not available");
     }
     const fileset = await FilesetResolver.forVisionTasks(this.opts.wasmBase);
-    this.landmarker = await PoseLandmarker.createFromOptions(fileset, {
-      baseOptions: {
-        modelAssetPath: this.opts.modelUrl,
-        delegate: this.opts.delegate,
-      },
-      runningMode: "VIDEO",
-      numPoses: this.opts.numPoses,
-      minPoseDetectionConfidence: this.opts.minPoseDetectionConfidence ?? 0.5,
-      minPosePresenceConfidence: this.opts.minPosePresenceConfidence ?? 0.5,
-      minTrackingConfidence: this.opts.minTrackingConfidence ?? 0.5,
-    });
+    const build = (delegate: "GPU" | "CPU") =>
+      PoseLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: this.opts.modelUrl,
+          delegate,
+        },
+        runningMode: "VIDEO",
+        numPoses: this.opts.numPoses,
+        minPoseDetectionConfidence: this.opts.minPoseDetectionConfidence ?? 0.5,
+        minPosePresenceConfidence: this.opts.minPosePresenceConfidence ?? 0.5,
+        minTrackingConfidence: this.opts.minTrackingConfidence ?? 0.5,
+      });
+    try {
+      this.landmarker = await build(this.opts.delegate);
+    } catch (e) {
+      // GPU delegate is unavailable on some laptops (no WebGL2 / blocklisted
+      // driver). Fall back to CPU once instead of failing the whole try-on.
+      if (this.opts.delegate === "GPU") {
+        this.landmarker = await build("CPU");
+      } else {
+        throw e;
+      }
+    }
   }
 
   /**

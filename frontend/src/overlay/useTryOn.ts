@@ -100,7 +100,10 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
     await v.play().catch(() => undefined);
 
     // --- pose model ---
-    const estimator = new PoseEstimator();
+    const estimator = new PoseEstimator({
+      modelUrl: "/models/pose_landmarker_lite.task",
+      delegate: "GPU",
+    });
     try {
       await estimator.init();
     } catch (e) {
@@ -138,6 +141,15 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
     let firstFrame: number | null = null;
     let badSince: number | null = null;
 
+    // Pose detection is throttled: the compositor still repaints the camera at
+    // display rate, but MediaPipe only runs every `detectEveryMs`. On a slow
+    // machine this keeps the video smooth and the shirt glued to the body.
+    let lastDetectAt = 0;
+    let latestQuad: GarmentQuad | null = null;
+    let latestLandmarks: Landmark[] | null = null;
+    let lastAnchorsStatus: Anchors["status"] = "no_person";
+    const detectEveryMs = Number((import.meta as { env?: Record<string, string> }).env?.VITE_DETECT_EVERY_MS ?? 90) || 90;
+
     const loop = (now: number) => {
       if (!running) return;
       raf = requestAnimationFrame(loop);
@@ -147,43 +159,46 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
       const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 1 / 30;
       lastT = now;
 
-      const frame = estimator.detect(v, now);
-      let anchors: Anchors = { status: "no_person", shoulderWidth: 0 };
-      let smoothed: Landmark[] | null = null;
-      let quad: GarmentQuad | null = null;
+      // --- detection (throttled) ---
+      if (now - lastDetectAt >= detectEveryMs) {
+        lastDetectAt = now;
+        const frame = estimator.detect(v, now);
+        if (frame) {
+          const sm = frame.landmarks.map((p, i) => {
+            if (!NEAREST_LANDMARKS.includes(i)) return p;
+            const s = smoother.filter(String(i), { x: p.x, y: p.y }, dt);
+            return { ...p, x: s.x, y: s.y };
+          });
+          latestLandmarks = sm;
+          const anchors = extractAnchors(sm);
+          lastAnchorsStatus = anchors.status;
+          latestQuad = anchors.status === "ok" ? buildQuad(anchors, { sizeScale: sizeRef.current }) : null;
+        } else {
+          latestLandmarks = null;
+          lastAnchorsStatus = "no_person";
+          latestQuad = null;
+        }
 
-      if (frame) {
-        const sm = frame.landmarks.map((p, i) => {
-          if (!NEAREST_LANDMARKS.includes(i)) return p;
-          const s = smoother.filter(String(i), { x: p.x, y: p.y }, dt);
-          return { ...p, x: s.x, y: s.y };
-        });
-        smoothed = sm;
-        anchors = extractAnchors(sm);
-        if (anchors.status === "ok") {
-          quad = buildQuad(anchors, { sizeScale: sizeRef.current });
+        // --- status: keep "no person" for > 1 s before showing a message ---
+        if (lastAnchorsStatus !== "ok") {
+          if (badSince === null) badSince = now;
+          if (now - badSince > 1000 && statusRef.current !== lastAnchorsStatus) {
+            setStatusSafe(lastAnchorsStatus as TryOnStatus);
+          }
+        } else {
+          badSince = null;
+          if (statusRef.current !== "running") setStatusSafe("running");
         }
       }
 
-      // --- status: keep "no person" for > 1 s before showing a message ---
-      if (anchors.status !== "ok") {
-        if (badSince === null) badSince = now;
-        if (now - badSince > 1000 && statusRef.current !== anchors.status) {
-          setStatusSafe(anchors.status as TryOnStatus);
-        }
-      } else {
-        badSince = null;
-        if (statusRef.current !== "running") setStatusSafe("running");
-      }
-
-      // --- warp + composite ---
-      if (warper && quad && warper.render(quad)) {
+      // --- warp + composite (every display frame) ---
+      if (warper && latestQuad && warper.render(latestQuad)) {
         composeFrame({
           video: v,
           target: c,
           garment: warper.canvas,
-          quad,
-          landmarks: smoothed,
+          quad: latestQuad,
+          landmarks: latestLandmarks,
           mirror: mirrorRef.current,
         });
         if (firstFrame === null) {
