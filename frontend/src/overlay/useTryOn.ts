@@ -158,7 +158,14 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
       if (!running) return;
       raf = requestAnimationFrame(loop);
       if (v.readyState < 2 || v.videoWidth === 0) return;
-      if (c.width !== Math.round(v.videoWidth * dpr) || c.height !== Math.round(v.videoHeight * dpr)) resize();
+      if (c.width !== Math.round(v.videoWidth * dpr) || c.height !== Math.round(v.videoHeight * dpr)) {
+        resize();
+        // The warper was created before the camera reported its real resolution,
+        // so resize its internal canvas to match the output canvas.
+        if (warper) {
+          warper.resize(c.width, c.height);
+        }
+      }
 
       const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 1 / 30;
       lastT = now;

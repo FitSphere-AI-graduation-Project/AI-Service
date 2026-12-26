@@ -213,6 +213,27 @@ export class GarmentWarper {
     this.uTex = gl.getUniformLocation(prog, "uTex");
   }
 
+  /** Resize the internal canvas when the output canvas changes (camera ready). */
+  resize(width: number, height: number): boolean {
+    if (this.width === width && this.height === height) return false;
+    this.width = width;
+    this.height = height;
+    this.canvas.width = width;
+    this.canvas.height = height;
+    if (this.gl) {
+      this.dispose();
+      this.gl = null;
+    }
+    if (this.backend === "webgl") {
+      try {
+        this.initGL();
+      } catch {
+        (this as any).backend = "canvas2d";
+      }
+    }
+    return true;
+  }
+
   /** Swap the garment texture (colour variant) without rebuilding the program. */
   setGarment(garment: TexImageSource, gw: number, gh: number): void {
     this.garment = garment;

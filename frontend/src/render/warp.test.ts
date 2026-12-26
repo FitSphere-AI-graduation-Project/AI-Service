@@ -3,7 +3,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { squareToQuad } from "../render/mesh";
-import { cornerPoints } from "../render/warp";
+import { cornerPoints } from "./warp";
 
 const q = {
   topLeft: { x: 0.25, y: 0.1 },
