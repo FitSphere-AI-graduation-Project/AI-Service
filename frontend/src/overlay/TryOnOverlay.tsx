@@ -17,7 +17,7 @@ export interface GarmentColour {
 
 export interface TryOnOverlayProps {
   /** One or more colour variants; index 0 is the default. */
-  colours: GarmentColour[];
+  colours?: GarmentColour[];
   /** Called when the user captures a photo. */
   onCapture?: (blob: Blob | null) => void;
   /** Optional CTA rendered when the camera is unavailable. */
@@ -35,6 +35,8 @@ const MESSAGES: Partial<Record<TryOnStatus, string>> = {
   low_visibility: "Step into better light / face the camera.",
 };
 
+const DEFAULT_COLOURS: GarmentColour[] = [{ label: "Blue", url: "/garments/garment_shirt_blue.png" }];
+
 function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -46,6 +48,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 }
 
 export function TryOnOverlay({ colours, onCapture, onFallbackToPhoto, autoStart = true }: TryOnOverlayProps) {
+  const variants = colours && colours.length > 0 ? colours : DEFAULT_COLOURS;
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -54,7 +57,7 @@ export function TryOnOverlay({ colours, onCapture, onFallbackToPhoto, autoStart 
   const [mirror, setMirror] = useState(true);
   const [garment, setGarment] = useState<HTMLImageElement | null>(null);
 
-  const current = colours[Math.min(colourIndex, colours.length - 1)];
+  const current = variants[Math.min(colourIndex, variants.length - 1)];
 
   // load the selected garment image whenever the colour changes
   useEffect(() => {
@@ -127,7 +130,7 @@ export function TryOnOverlay({ colours, onCapture, onFallbackToPhoto, autoStart 
       <TryOnControls
         size={size}
         onSize={setSize}
-        colours={colours}
+        colours={variants}
         colourIndex={colourIndex}
         onColour={setColourIndex}
         mirror={mirror}
