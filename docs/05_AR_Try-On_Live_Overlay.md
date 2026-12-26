@@ -185,12 +185,13 @@ Techniques: WASM SIMD where supported, `requestVideoFrameCallback`, canvas at `d
 
 ## 10. Files
 
+**Already in the repo:** `keypoints.ts`, `one_euro_filter.ts`, `mesh.ts` (+ unit tests).
+
+**Still to write (P1):**
+
 | File | Responsibility |
 |---|---|
 | `frontend/src/pose/pose_estimator.ts` | load `pose_landmarker_lite.task` (served from `public/`), run on `VideoFrame` |
-| `frontend/src/pose/keypoints.ts` | index constants + visibility weighting |
-| `frontend/src/filters/one_euro_filter.ts` | One-Euro filter class |
-| `frontend/src/render/mesh.ts` | anchor computation, sitting-mode logic |
 | `frontend/src/render/warp.ts` | WebGL homography warp + 2D fallback |
 | `frontend/src/render/compositor.ts` | z-order + alpha + wrist overlay |
 | `frontend/src/overlay/TryOnOverlay.tsx` | video + canvas stack, lifecycle |
@@ -204,13 +205,14 @@ Techniques: WASM SIMD where supported, `requestVideoFrameCallback`, canvas at `d
 
 ## 11. Roadmap for the AR path
 
-| Phase | Item |
-|---|---|
-| 1 (now) | shoulder/hip anchor mesh, One-Euro, homography warp, alpha |
-| 2 | sitting mode via knee anchors, wrist z-order |
-| 3 | selfie-segmentation (MediaPipe Selfie Segmentation, WASM) for real arm occlusions |
-| 4 | sleeve deformation based on elbow landmarks |
-| 5 | lower-body (`lower`) and full-outfit support |
+| Phase | Item | Status |
+|---|---|---|
+| 0 | keypoint map + anchors, One-Euro filter, homography quad (`keypoints.ts`, `one_euro_filter.ts`, `mesh.ts`) | ✅ code + tests in repo |
+| 1 (now) | `pose_estimator.ts`, `warp.ts`, `compositor.ts`, `TryOnOverlay.tsx`, `useTryOn.ts`, controls | ⬜ P1 |
+| 2 | sitting mode via knee anchors, wrist z-order | ⬜ P4 |
+| 3 | selfie-segmentation (MediaPipe Selfie Segmentation, WASM) for real arm occlusions | ⬜ P4 |
+| 4 | sleeve deformation based on elbow landmarks | ⬜ P4+ |
+| 5 | lower-body (`lower`) and full-outfit support | ⬜ P4+ |
 
 ---
 

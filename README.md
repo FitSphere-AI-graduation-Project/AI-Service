@@ -51,31 +51,29 @@ The .NET backend calls this service over HTTP. Nothing in this repo writes to th
 
 ```
 AI-Service/
-├── .github/workflows/ci.yml        # lint + tests on every push / PR
-├── docs/                           # 11 documents — read these first
-├── frontend/                       # React/TS components the teammate imports
-│   ├── src/pose/                   #   BlazePose + One-Euro filter + keypoints
-│   ├── src/render/                 #   mesh warp / alpha blend / garment fit
-│   ├── src/overlay/                #   TryOnOverlay, TryOnControls, size/color switch
-│   ├── src/filters/                #   One-Euro filter implementation
-│   └── public/                     #   wasm / models served locally (no CDN at runtime)
+├── docs/                           # 19 documents + Kaggle notebook + OpenAPI spec — read these first
+├── frontend/                       # React/TS modules the teammate imports
+│   ├── src/filters/                #   One-Euro filter
+│   ├── src/pose/                   #   keypoint anchors + reaction scorer
+│   ├── src/render/                 #   garment quad + homography
+│   ├── src/overlay/                #   (P1) TryOnOverlay, TryOnControls, pose estimator
+│   └── public/                     #   (P1) wasm / models served locally, no CDN at runtime
 ├── backend/                        # FastAPI AI service (Python)
 │   ├── app/
 │   │   ├── main.py                 #   ASGI entrypoint, lifespan warm-up
 │   │   ├── api/                    #   routers + pydantic schemas
-│   │   ├── core/                   #   config, logging, logging of privacy-safe events
-│   │   ├── services/tryon/         #   IDM-VTON wrapper, model loader, VRAM guard
-│   │   ├── services/analyzer/      #   garment analytics (viewed / tried / purchased)
-│   │   ├── services/recommender/   #   scoring + re-ranking
-│   │   ├── services/size/          #   size chart matching
-│   │   ├── services/garment/       #   pre-processing + masking
-│   │   ├── services/emotion/       #   face reaction classifier
-│   │   ├── models/                 #   pydantic request/response models
-│   │   ├── workers/                #   job queue + Kaggle bridge
-│   │   └── utils/                  #   image helpers, base64 helpers
-│   ├── scripts/                    #   download_model.py, run_kaggle_server.py, benchmark.py
-│   ├── tests/                      #   pytest (unit + contract)
+│   │   ├── core/                   #   config, logging, error types
+│   │   ├── services/tryon/         #   job queue, model loader (VRAM policy), IDM-VTON / CatVTON wrapper
+│   │   ├── services/analyzer/      #   store analytics + group-offer suggestions
+│   │   ├── services/engines.py     #   size match + recommender ranking
+│   │   ├── services/garment/       #   background removal, alpha cleanup, crop, quality gates
+│   │   ├── services/emotion/       #   blendshape reaction classifier (EMA + hysteresis)
+│   │   ├── utils/                  #   image helpers, base64 helpers
+│   │   └── workers/                #   reserved (job queue currently lives in services/tryon/job_queue.py)
+│   ├── scripts/                    #   download_model.py, benchmark.py, local_proxy.mjs
+│   ├── tests/                      #   pytest (unit + contract, 30 tests)
 │   └── models/                     #   git-ignored, downloaded weights live here
+├── .github/workflows/ci.yml        #   backend lint+tests, frontend typecheck+tests, OpenAPI diff
 ├── samples/                        #   small demo assets (person, garment)
 ├── Dockerfile
 ├── docker-compose.yml
@@ -114,7 +112,7 @@ python scripts/download_model.py --model catvton     # the fallback
 See [`docs/04_Kaggle_GPU_Runbook.md`](docs/04_Kaggle_GPU_Runbook.md). Short version:
 
 1. Open the notebook, set **GPU T4 ×1**.
-2. Run the publish cell — it starts the same FastAPI app exposed through a public `ngrok`/`serveo` tunnel.
+2. Run the install cell — it starts the same FastAPI app exposed through a public `cloudflared` quick tunnel (no login, no paid plan).
 3. The .NET backend just swaps `AI_SERVICE_URL` to the tunnel URL.
 
 ---
@@ -122,13 +120,17 @@ See [`docs/04_Kaggle_GPU_Runbook.md`](docs/04_Kaggle_GPU_Runbook.md). Short vers
 ## 🔌 The contract in one screen
 
 ```http
-POST /api/v1/tryon          # body: person (base64), garment (base64), category, options
-GET  /api/v1/health         # { status, gpu, models_loaded, queue_depth }
-GET  /api/v1/jobs/{id}      # { status: queued|running|done|failed, result_url? }
+GET  /api/v1/health         # { status, gpu, models_loaded, queue_depth }   (no auth)
+POST /api/v1/tryon          # body: person (base64), garment (base64), category, options -> 202 { job_id, eta_ms }
+GET  /api/v1/jobs/{id}      # { status: queued|running|done|failed, result, error? }
 POST /api/v1/size/recommend # body: measurements, size_chart -> { size, confidence, reason }
 POST /api/v1/recommend      # body: user history -> ranked product ids + scores
-POST /api/v1/analyze        # body: analytics events -> aggregate insights for store owner
+PUT  /api/v1/catalog/snapshot # body: product catalog snapshot -> { count }
+POST /api/v1/events         # body: history events -> { accepted }
+POST /api/v1/analyze        # body: analytics events -> store insights + group-offer suggestions
 ```
+
+Every endpoint except `/health` requires the header `X-Internal-Key: <AI_INTERNAL_KEY>`.
 
 Full schemas, status codes, error shapes and timeouts: [`docs/12_API_Reference.md`](docs/12_API_Reference.md).
 
@@ -143,7 +145,7 @@ Full schemas, status codes, error shapes and timeouts: [`docs/12_API_Reference.m
 | Photo try-on (RTX 2060 6 GB) | 90–150 s per image | `enable_vae_slicing()`, no tile, accepted as fallback |
 | Size recommendation | < 50 ms | pure Python scoring table |
 | Recommendations | < 80 ms | precomputed feature vectors + cosine |
-| Emotion classification | < 30 ms/frame | MediaPipe FaceMesh + heuristic ARKit blendshapes |
+| Emotion classification | < 30 ms/frame | MediaPipe FaceLandmarker blendshapes + heuristic scorer (EMA + hysteresis) |
 
 ---
 

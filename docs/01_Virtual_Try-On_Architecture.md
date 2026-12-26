@@ -63,20 +63,16 @@ backend/app/
 │   └── logging.py              # JSON logs; never logs payloads
 ├── services/
 │   ├── tryon/
-│   │   ├── idm_vton.py         # IDM-VTON pipeline wrapper
-│   │   ├── catvton.py          # CatVTON fallback wrapper
+│   │   ├── service.py          # IDM-VTON / CatVTON pipeline wrapper (shared run_pipe)
+│   │   ├── job_queue.py        # in-process asyncio job queue + TTL store (MVP)
 │   │   └── model_loader.py     # singleton loader, device policy, VRAM guard
 │   ├── garment/preprocess.py   # background removal, alpha, category normalisation
-│   ├── size/engine.py          # measurement ↔ size-chart matcher
-│   ├── recommender/engine.py   # cosine ranking + re-rank by reaction
+│   ├── engines.py              # size-chart matcher + cosine recommender ranking
 │   ├── emotion/classifier.py   # blendshape → liked/normal/did-not-like
 │   └── analyzer/insights.py    # store analytics aggregation
-├── workers/
-│   ├── queue.py                # in-process asyncio job queue (MVP)
-│   └── kaggle_bridge.py        # forward jobs to the T4 notebook endpoint
+├── workers/                    # reserved for kaggle_bridge.py (forward jobs to the T4 endpoint, P2)
 └── utils/
-    ├── images.py               # open/resize/validate base64 images
-    └── timing.py               # per-stage timers for the performance budget
+    └── images.py               # open/resize/validate base64 images
 ```
 
 ---
@@ -198,7 +194,7 @@ The contract is versioned (`/api/v1`) and never changes silently — see `docs/1
 
 | Shape | Where the model runs | Who uses it |
 |---|---|---|
-| **Laptop dev** | FastAPI uvicorn on localhost, model on CPU/CUDA | developer, demo via `ngrok` |
+| **Laptop dev** | FastAPI uvicorn on localhost, model on CPU/CUDA | developer, demo via `cloudflared` quick tunnel |
 | **Kaggle T4** | FastAPI in a notebook, exposed through tunnel | the recommended path for real demos |
 | **Docker** | `docker compose up` — AI service + optional GPU profile | other team members / CI |
 
