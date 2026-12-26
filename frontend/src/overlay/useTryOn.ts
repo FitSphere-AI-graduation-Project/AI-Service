@@ -131,6 +131,10 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
       warper = new GarmentWarper(garment as TexImageSource, garmentWidth, garmentHeight, c.width, c.height);
     }
 
+    // expose live debug info so the UI can show why the garment is not drawn
+    (window as any).__tryonDebug = (window as any).__tryonDebug || {};
+    (window as any).__tryonDebug.warperBackend = warper ? warper.backend : null;
+
     const smoother = new OneEuroLandmarkFilter();
     let lastT = 0;
     let raf = 0;
@@ -173,6 +177,13 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
           const anchors = extractAnchors(sm);
           lastAnchorsStatus = anchors.status;
           latestQuad = anchors.status === "ok" ? buildQuad(anchors, { sizeScale: sizeRef.current }) : null;
+          const dbg: any = (window as any).__tryonDebug || {};
+          dbg.anchors = anchors.status;
+          dbg.shoulderWidth = anchors.shoulderWidth;
+          dbg.hasQuad = !!latestQuad;
+          dbg.armor = anchors;
+          dbg.lm = { ls: sm[11], rs: sm[12], lh: sm[23], rh: sm[24], lk: sm[25], rk: sm[26] };
+          (window as any).__tryonDebug = dbg;
         } else {
           latestLandmarks = null;
           lastAnchorsStatus = "no_person";
@@ -192,7 +203,11 @@ export function useTryOn(opts: UseTryOnOptions): UseTryOnResult {
       }
 
       // --- warp + composite (every display frame) ---
-      if (warper && latestQuad && warper.render(latestQuad)) {
+      const dbgR = (window as any).__tryonDebug || {};
+      dbgR.warper = !!warper;
+      dbgR.rendered = !!(warper && latestQuad && warper.render(latestQuad));
+      (window as any).__tryonDebug = dbgR;
+      if (warper && latestQuad && dbgR.rendered) {
         composeFrame({
           video: v,
           target: c,

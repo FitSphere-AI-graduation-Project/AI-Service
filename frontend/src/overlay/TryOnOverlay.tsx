@@ -89,7 +89,14 @@ export function TryOnOverlay({ colours, onCapture, onFallbackToPhoto, autoStart 
 
   const statusText = useMemo(() => {
     if (hook.error) return hook.error;
-    if (hook.status === "running") return hook.metrics.fps ? `${hook.metrics.fps} fps` : "Starting…";
+    if (hook.status === "running") {
+      const base = hook.metrics.fps ? `${hook.metrics.fps} fps` : "Starting…";
+      const d = (window as any).__tryonDebug;
+      if (d) {
+        return `${base} · ${d.anchors ?? "?"} · quad:${d.hasQuad ? "yes" : "no"} · draw:${d.rendered ? "yes" : "no"} · gl:${d.warperBackend ?? "?"}`;
+      }
+      return base;
+    }
     return MESSAGES[hook.status] ?? "";
   }, [hook.error, hook.status, hook.metrics.fps]);
 
