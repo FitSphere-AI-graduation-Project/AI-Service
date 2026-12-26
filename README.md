@@ -51,7 +51,7 @@ The .NET backend calls this service over HTTP. Nothing in this repo writes to th
 
 ```
 AI-Service/
-├── docs/                           # 19 documents + Kaggle notebook + OpenAPI spec — read these first
+├── docs/                           # 20 documents + Kaggle notebook + OpenAPI spec — read these first
 ├── frontend/                       # React/TS modules the teammate imports
 │   ├── src/filters/                #   One-Euro filter
 │   ├── src/pose/                   #   keypoint anchors + reaction scorer
@@ -197,6 +197,7 @@ See [`docs/11_Security_and_Privacy.md`](docs/11_Security_and_Privacy.md).
 | 16 | [`Roadmap.md`](docs/16_Roadmap.md) | Phased delivery with milestones and owners |
 | 17 | [`Risks_and_Mitigations.md`](docs/17_Risks_and_Mitigations.md) | AI-specific risks mapped to the project risk register |
 | 18 | [`Glossary.md`](docs/18_Glossary.md) | Every term and acronym |
+| 19 | [`Task_Breakdown.md`](docs/19_Task_Breakdown.md) | **96 granular tasks** with IDs, owners, dependencies and Definition of Done — the working checklist |
 
 ---
 
