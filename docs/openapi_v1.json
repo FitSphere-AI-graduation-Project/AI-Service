@@ -1,0 +1,1959 @@
+{
+  "components": {
+    "schemas": {
+      "AnalyticsEvent": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "reaction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "liked",
+                  "normal",
+                  "did_not_like"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reaction"
+          },
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "ts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ts"
+          },
+          "type": {
+            "enum": [
+              "viewed",
+              "tried_on",
+              "purchased",
+              "reviewed",
+              "reacted"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "product_id",
+          "type"
+        ],
+        "title": "AnalyticsEvent",
+        "type": "object"
+      },
+      "AnalyzeRequest": {
+        "properties": {
+          "cost_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Price"
+          },
+          "date_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date From"
+          },
+          "date_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date To"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "list_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "List Price"
+          },
+          "store_id": {
+            "title": "Store Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "store_id"
+        ],
+        "title": "AnalyzeRequest",
+        "type": "object"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "group_offer_suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/GroupOfferSuggestion"
+            },
+            "title": "Group Offer Suggestions",
+            "type": "array"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/StoreMetrics"
+          },
+          "reaction_split": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Reaction Split",
+            "type": "object"
+          },
+          "store_id": {
+            "title": "Store Id",
+            "type": "string"
+          },
+          "top_products": {
+            "items": {
+              "$ref": "#/components/schemas/TopProduct"
+            },
+            "title": "Top Products",
+            "type": "array"
+          },
+          "under_performers": {
+            "items": {
+              "$ref": "#/components/schemas/TopProduct"
+            },
+            "title": "Under Performers",
+            "type": "array"
+          },
+          "window": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Window",
+            "type": "object"
+          }
+        },
+        "required": [
+          "store_id",
+          "window",
+          "metrics",
+          "top_products",
+          "under_performers",
+          "reaction_split",
+          "group_offer_suggestions"
+        ],
+        "title": "AnalyzeResponse",
+        "type": "object"
+      },
+      "CatalogItem": {
+        "properties": {
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "CatalogItem",
+        "type": "object"
+      },
+      "CatalogSnapshotRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "CatalogSnapshotRequest",
+        "type": "object"
+      },
+      "CatalogSnapshotResponse": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "replaced": {
+            "title": "Replaced",
+            "type": "boolean"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accepted",
+          "replaced",
+          "updated_at"
+        ],
+        "title": "CatalogSnapshotResponse",
+        "type": "object"
+      },
+      "CustomerMeasurements": {
+        "properties": {
+          "chest_cm": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 200.0,
+                "exclusiveMinimum": 40.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chest Cm"
+          },
+          "gender": {
+            "default": "unspecified",
+            "enum": [
+              "male",
+              "female",
+              "unspecified"
+            ],
+            "title": "Gender",
+            "type": "string"
+          },
+          "height_cm": {
+            "exclusiveMaximum": 260.0,
+            "exclusiveMinimum": 100.0,
+            "title": "Height Cm",
+            "type": "number"
+          },
+          "hip_cm": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 200.0,
+                "exclusiveMinimum": 40.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hip Cm"
+          },
+          "inseam_cm": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 120.0,
+                "exclusiveMinimum": 40.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inseam Cm"
+          },
+          "preferred_fit": {
+            "default": "regular",
+            "enum": [
+              "slim",
+              "regular",
+              "loose"
+            ],
+            "title": "Preferred Fit",
+            "type": "string"
+          },
+          "shoulder_cm": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 80.0,
+                "exclusiveMinimum": 20.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shoulder Cm"
+          },
+          "waist_cm": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 200.0,
+                "exclusiveMinimum": 40.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waist Cm"
+          },
+          "weight_kg": {
+            "exclusiveMaximum": 300.0,
+            "exclusiveMinimum": 25.0,
+            "title": "Weight Kg",
+            "type": "number"
+          }
+        },
+        "required": [
+          "height_cm",
+          "weight_kg"
+        ],
+        "title": "CustomerMeasurements",
+        "type": "object"
+      },
+      "EventsRequest": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          }
+        },
+        "required": [
+          "events"
+        ],
+        "title": "EventsRequest",
+        "type": "object"
+      },
+      "EventsResponse": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "integer"
+          },
+          "rejected": {
+            "default": 0,
+            "title": "Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accepted"
+        ],
+        "title": "EventsResponse",
+        "type": "object"
+      },
+      "GroupOfferSuggestion": {
+        "properties": {
+          "basis": {
+            "title": "Basis",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "confidence": {
+            "title": "Confidence",
+            "type": "number"
+          },
+          "expected_margin_ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Margin Ok"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "suggested_discount_pct": {
+            "title": "Suggested Discount Pct",
+            "type": "integer"
+          },
+          "suggested_min_buyers": {
+            "title": "Suggested Min Buyers",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "suggested_min_buyers",
+          "suggested_discount_pct",
+          "confidence",
+          "basis"
+        ],
+        "title": "GroupOfferSuggestion",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "gpu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu"
+          },
+          "models_loaded": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Models Loaded",
+            "type": "array"
+          },
+          "queue_depth": {
+            "default": 0,
+            "title": "Queue Depth",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "warming_up"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "uptime_s": {
+            "default": 0,
+            "title": "Uptime S",
+            "type": "integer"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "vram_total_gb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vram Total Gb"
+          }
+        },
+        "required": [
+          "status",
+          "version",
+          "device"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "HistoryEvent": {
+        "properties": {
+          "age_days": {
+            "default": 0.0,
+            "title": "Age Days",
+            "type": "number"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "reaction": {
+            "anyOf": [
+              {
+                "enum": [
+                  "liked",
+                  "normal",
+                  "did_not_like"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reaction"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          },
+          "type": {
+            "enum": [
+              "viewed",
+              "tried_on",
+              "purchased",
+              "reviewed",
+              "reacted"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "product_id",
+          "type"
+        ],
+        "title": "HistoryEvent",
+        "type": "object"
+      },
+      "JobError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "retry_after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry After"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "JobError",
+        "type": "object"
+      },
+      "JobStatusResponse": {
+        "properties": {
+          "device": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inference_time_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inference Time Ms"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "model_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Used"
+          },
+          "privacy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PrivacyInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "progress": {
+            "default": 0.0,
+            "title": "Progress",
+            "type": "number"
+          },
+          "result_image_b64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Image B64"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "JobStatusResponse",
+        "type": "object"
+      },
+      "PrivacyInfo": {
+        "properties": {
+          "retained": {
+            "default": false,
+            "title": "Retained",
+            "type": "boolean"
+          },
+          "stored_files": {
+            "default": 0,
+            "title": "Stored Files",
+            "type": "integer"
+          }
+        },
+        "title": "PrivacyInfo",
+        "type": "object"
+      },
+      "RecommendContext": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "store_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Store Id"
+          }
+        },
+        "title": "RecommendContext",
+        "type": "object"
+      },
+      "RecommendRequest": {
+        "properties": {
+          "candidates": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidates"
+          },
+          "context": {
+            "$ref": "#/components/schemas/RecommendContext"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryEvent"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "title": "RecommendRequest",
+        "type": "object"
+      },
+      "RecommendResponse": {
+        "properties": {
+          "cold_start": {
+            "title": "Cold Start",
+            "type": "boolean"
+          },
+          "inference_time_ms": {
+            "title": "Inference Time Ms",
+            "type": "number"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "strategy": {
+            "title": "Strategy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "strategy",
+          "cold_start",
+          "inference_time_ms"
+        ],
+        "title": "RecommendResponse",
+        "type": "object"
+      },
+      "RecommendedItem": {
+        "properties": {
+          "outfit_with": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Outfit With",
+            "type": "array"
+          },
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "product_id",
+          "score",
+          "reason"
+        ],
+        "title": "RecommendedItem",
+        "type": "object"
+      },
+      "SizeChart": {
+        "properties": {
+          "fit": {
+            "default": "regular",
+            "enum": [
+              "slim",
+              "regular",
+              "loose"
+            ],
+            "title": "Fit",
+            "type": "string"
+          },
+          "garment_type": {
+            "enum": [
+              "top",
+              "bottom",
+              "dress"
+            ],
+            "title": "Garment Type",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/SizeChartRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "unit": {
+            "enum": [
+              "cm",
+              "in"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit",
+          "rows",
+          "garment_type"
+        ],
+        "title": "SizeChart",
+        "type": "object"
+      },
+      "SizeChartRow": {
+        "properties": {
+          "chest_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chest Max"
+          },
+          "chest_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chest Min"
+          },
+          "hip_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hip Max"
+          },
+          "hip_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hip Min"
+          },
+          "inseam_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inseam Max"
+          },
+          "inseam_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inseam Min"
+          },
+          "shoulder_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shoulder Max"
+          },
+          "shoulder_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shoulder Min"
+          },
+          "size": {
+            "title": "Size",
+            "type": "string"
+          },
+          "waist_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waist Max"
+          },
+          "waist_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waist Min"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "title": "SizeChartRow",
+        "type": "object"
+      },
+      "SizeDetail": {
+        "properties": {
+          "distance": {
+            "title": "Distance",
+            "type": "number"
+          },
+          "estimated": {
+            "default": false,
+            "title": "Estimated",
+            "type": "boolean"
+          },
+          "range": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Range",
+            "type": "array"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "range",
+          "distance"
+        ],
+        "title": "SizeDetail",
+        "type": "object"
+      },
+      "SizeRecommendRequest": {
+        "properties": {
+          "customer": {
+            "$ref": "#/components/schemas/CustomerMeasurements"
+          },
+          "size_chart": {
+            "$ref": "#/components/schemas/SizeChart"
+          }
+        },
+        "required": [
+          "customer",
+          "size_chart"
+        ],
+        "title": "SizeRecommendRequest",
+        "type": "object"
+      },
+      "SizeRecommendResponse": {
+        "properties": {
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SizeDetail"
+            },
+            "title": "Details",
+            "type": "object"
+          },
+          "inference_time_ms": {
+            "title": "Inference Time Ms",
+            "type": "number"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "runner_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runner Up"
+          },
+          "size": {
+            "title": "Size",
+            "type": "string"
+          }
+        },
+        "required": [
+          "size",
+          "confidence",
+          "reason",
+          "details",
+          "inference_time_ms"
+        ],
+        "title": "SizeRecommendResponse",
+        "type": "object"
+      },
+      "StoreMetrics": {
+        "properties": {
+          "avg_rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Rating"
+          },
+          "purchases": {
+            "title": "Purchases",
+            "type": "integer"
+          },
+          "try_on_to_purchase_rate": {
+            "title": "Try On To Purchase Rate",
+            "type": "number"
+          },
+          "try_ons": {
+            "title": "Try Ons",
+            "type": "integer"
+          },
+          "view_to_try_on_rate": {
+            "title": "View To Try On Rate",
+            "type": "number"
+          },
+          "views": {
+            "title": "Views",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "views",
+          "try_ons",
+          "purchases",
+          "try_on_to_purchase_rate",
+          "view_to_try_on_rate"
+        ],
+        "title": "StoreMetrics",
+        "type": "object"
+      },
+      "TopProduct": {
+        "properties": {
+          "product_id": {
+            "title": "Product Id",
+            "type": "string"
+          },
+          "purchases": {
+            "title": "Purchases",
+            "type": "integer"
+          },
+          "try_ons": {
+            "title": "Try Ons",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "product_id",
+          "purchases",
+          "try_ons"
+        ],
+        "title": "TopProduct",
+        "type": "object"
+      },
+      "TryOnAccepted": {
+        "properties": {
+          "eta_ms": {
+            "title": "Eta Ms",
+            "type": "integer"
+          },
+          "job_id": {
+            "title": "Job Id",
+            "type": "string"
+          },
+          "queue_depth": {
+            "default": 0,
+            "title": "Queue Depth",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id",
+          "status",
+          "eta_ms"
+        ],
+        "title": "TryOnAccepted",
+        "type": "object"
+      },
+      "TryOnOptions": {
+        "properties": {
+          "return_b64": {
+            "default": true,
+            "title": "Return B64",
+            "type": "boolean"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "steps": {
+            "default": 30,
+            "maximum": 50.0,
+            "minimum": 10.0,
+            "title": "Steps",
+            "type": "integer"
+          }
+        },
+        "title": "TryOnOptions",
+        "type": "object"
+      },
+      "TryOnRequest": {
+        "properties": {
+          "category": {
+            "enum": [
+              "upper",
+              "lower",
+              "full"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "garment_image_b64": {
+            "title": "Garment Image B64",
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/TryOnOptions"
+          },
+          "person_image_b64": {
+            "title": "Person Image B64",
+            "type": "string"
+          },
+          "retain": {
+            "default": false,
+            "title": "Retain",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "person_image_b64",
+          "garment_image_b64",
+          "category"
+        ],
+        "title": "TryOnRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Virtual try-on, size recommendation, recommendations, facial reaction.",
+    "title": "FitSphere AI-Service",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/analyze": {
+      "post": {
+        "operationId": "analyze_api_v1_analyze_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Analyze",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/catalog/snapshot": {
+      "put": {
+        "operationId": "catalog_snapshot_api_v1_catalog_snapshot_put",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CatalogSnapshotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogSnapshotResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Catalog Snapshot",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "operationId": "events_api_v1_events_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Events",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "tryon"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "operationId": "get_job_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Job",
+        "tags": [
+          "tryon"
+        ]
+      }
+    },
+    "/api/v1/recommend": {
+      "post": {
+        "operationId": "recommend_api_v1_recommend_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recommend",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/size/recommend": {
+      "post": {
+        "operationId": "size_recommend_api_v1_size_recommend_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SizeRecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SizeRecommendResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Size Recommend",
+        "tags": [
+          "ai"
+        ]
+      }
+    },
+    "/api/v1/tryon": {
+      "post": {
+        "operationId": "create_tryon_api_v1_tryon_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Internal-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TryOnRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TryOnAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Tryon",
+        "tags": [
+          "tryon"
+        ]
+      }
+    }
+  }
+}

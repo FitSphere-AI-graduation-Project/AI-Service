@@ -1,0 +1,23 @@
+services:
+  ai-service:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      AI_DEVICE: cpu
+      AI_MODEL: stub        # override to catvton / idm_vton on a GPU host
+    volumes:
+      - ./outputs:/srv/outputs
+      # model cache — point to the host folder that holds downloaded weights
+      - ./models:/models
+    restart: unless-stopped
+    # --- NVIDIA GPU hosts: uncomment ---
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

@@ -1,0 +1,43 @@
+{
+  "unit": "cm",
+  "garment_type": "top",
+  "fit": "regular",
+  "rows": [
+    {
+      "size": "S",
+      "chest_min": 86,
+      "chest_max": 92,
+      "waist_min": 70,
+      "waist_max": 76,
+      "shoulder_min": 40,
+      "shoulder_max": 43
+    },
+    {
+      "size": "M",
+      "chest_min": 92,
+      "chest_max": 98,
+      "waist_min": 76,
+      "waist_max": 82,
+      "shoulder_min": 43,
+      "shoulder_max": 46
+    },
+    {
+      "size": "L",
+      "chest_min": 98,
+      "chest_max": 104,
+      "waist_min": 82,
+      "waist_max": 88,
+      "shoulder_min": 46,
+      "shoulder_max": 49
+    },
+    {
+      "size": "XL",
+      "chest_min": 104,
+      "chest_max": 112,
+      "waist_min": 88,
+      "waist_max": 96,
+      "shoulder_min": 49,
+      "shoulder_max": 53
+    }
+  ]
+}

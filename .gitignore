@@ -1,0 +1,43 @@
+# AI-Service · root ignore rules
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ---- Node ----
+node_modules/
+dist/
+.vite/
+
+# ---- Models & weights (never commit) ----
+models/
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.task
+*.bin
+*.gguf
+public/models/
+frontend/public/models/
+
+# ---- Local data & outputs ----
+outputs/
+.env
+.env.local
+*.log
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Docs build ----
+docs/_build/

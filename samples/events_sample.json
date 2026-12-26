@@ -1,0 +1,41 @@
+{
+  "events": [
+    {
+      "user_id": "u_1",
+      "product_id": "p_1",
+      "store_id": "s_1",
+      "type": "viewed",
+      "ts": "2026-12-01T10:00:00Z"
+    },
+    {
+      "user_id": "u_1",
+      "product_id": "p_1",
+      "store_id": "s_1",
+      "type": "tried_on",
+      "ts": "2026-12-01T10:02:00Z"
+    },
+    {
+      "user_id": "u_2",
+      "product_id": "p_1",
+      "store_id": "s_1",
+      "type": "purchased",
+      "ts": "2026-12-02T12:00:00Z"
+    },
+    {
+      "user_id": "u_2",
+      "product_id": "p_1",
+      "store_id": "s_1",
+      "type": "reacted",
+      "reaction": "liked",
+      "ts": "2026-12-02T11:50:00Z"
+    },
+    {
+      "user_id": "u_3",
+      "product_id": "p_2",
+      "store_id": "s_1",
+      "type": "reacted",
+      "reaction": "did_not_like",
+      "ts": "2026-12-02T15:00:00Z"
+    }
+  ]
+}

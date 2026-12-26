@@ -1,0 +1,25 @@
+# FitSphere AI-Service — Python dependencies
+# Install (CPU / dev): pip install -e ".[dev,cpu]"   (from backend/)
+# Install (GPU):      pip install -e ".[dev,gpu]"
+
+# --- web ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+
+# --- imaging ---
+pillow>=10.3
+numpy>=1.26
+
+# --- model download / hub ---
+huggingface-hub>=0.24
+
+# --- optional at runtime (installed via extras) ---
+# torch>=2.3                  # see pyproject [project.optional-dependencies]
+# diffusers>=0.30
+# transformers>=4.44
+# accelerate>=0.33
+# safetensors>=0.4
+# rembg>=2.0                  # background removal (garment prep)
